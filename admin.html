@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; margin: 20px; }
+        .admin-container { max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid cornflowerblue; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;
+        }
+        button { background-color: cornflowerblue; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #4a90e2; }
+        .json-output { width: 100%; height: 200px; margin-top: 20px; font-family: monospace; background: #222; color: #0f0; padding: 10px; border-radius: 5px; }
+        .stats { margin-top: 20px; background: #e6f7ff; padding: 15px; border-radius: 5px; border-left: 5px solid #4a90e2; }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <h2>Панель управления</h2>
+    
+    <!-- Статистика -->
+    <div class="stats">
+        <h3>Статистика (на основе scripts.json)</h3>
+        <p>Всего скриптов: <strong id="total-count">0</strong></p>
+        <p>Из них с обновлениями: <strong id="update-count">0</strong></p>
+    </div>
+
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+    <!-- Форма добавления -->
+    <h3>Добавить новый скрипт/приложение</h3>
+    <div class="form-group">
+        <label>Тип:</label>
+        <select id="type">
+            <option value="script">Скрипт (.py, .sh)</option>
+            <option value="app">Приложение (.exe)</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Название файла (например, script4.py):</label>
+        <input type="text" id="name" placeholder="script4.py">
+    </div>
+    <div class="form-group">
+        <label>Размер (например, 15 KB):</label>
+        <input type="text" id="size" placeholder="15 KB">
+    </div>
+    <div class="form-group">
+        <label>Описание:</label>
+        <textarea id="desc" rows="2" placeholder="Что делает этот скрипт?"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Ссылка на файл (путь в репозитории):</label>
+        <input type="text" id="file" placeholder="files/script4.py">
+    </div>
+    
+    <div class="form-group">
+        <label>
+            <input type="checkbox" id="isUpdated"> Это обновление? (добавить метку и дату)
+        </label>
+    </div>
+    <div class="form-group" id="date-group" style="display: none;">
+        <label>Дата обновления:</label>
+        <input type="text" id="date" placeholder="09.12.2026">
+    </div>
+
+    <button onclick="generateJSON()">Сгенерировать код для JSON</button>
+
+    <h3 style="margin-top: 30px;">Результат (скопируйте это в scripts.json):</h3>
+    <textarea id="json-output" class="json-output" readonly></textarea>
+</div>
+    <!-- Блок для публикаций -->
+    <hr class="divider">
+    <h3>Добавить публикацию (новость) на главную</h3>
+
+    <div class="form-group">
+        <label>Заголовок новости:</label>
+        <input type="text" id="post-title" placeholder="Вышло обновление!">
+    </div>
+
+    <div class="form-group">
+        <label>Дата:</label>
+        <input type="text" id="post-date" placeholder="10.12.2026">
+    </div>
+
+    <div class="form-group">
+        <label>Текст публикации:</label>
+        <textarea id="post-content" rows="4" placeholder="Сегодня мы добавили новый скрипт для сканирования портов..."></textarea>
+    </div>
+
+    <button onclick="generatePost()" style="background-color: #2e7d32;">Сгенерировать HTML для новости</button>
+
+    <h3 class="result-title">Код новости (вставьте в сайт.html):</h3>
+    <textarea id="post-output" class="json-output" readonly style="height: 150px;"></textarea>
+
+<script>
+    // 1. Загрузка статистики (если файл scripts.json доступен)
+    document.addEventListener("DOMContentLoaded", function() {
+        // В реальной работе тут был бы fetch('scripts.json'), 
+        // но локально он может не работать из-за CORS. 
+        // Пока просто выведем заглушку. В будущем настроим.
+        document.getElementById('total-count').textContent = 'Загрузка...';
+    });
+
+    // 2. Показ поля с датой, если выбран чекбокс
+    document.getElementById('isUpdated').addEventListener('change', function() {
+        const dateGroup = document.getElementById('date-group');
+        if (this.checked) {
+            dateGroup.style.display = 'block';
+            // Ставим сегодняшнюю дату по умолчанию
+            const today = new Date().toLocaleDateString('ru-RU');
+            document.getElementById('date').value = today;
+        } else {
+            dateGroup.style.display = 'none';
+        }
+    });
+
+    // 3. Генерация JSON
+    function generateJSON() {
+        const type = document.getElementById('type').value;
+        const name = document.getElementById('name').value;
+        const size = document.getElementById('size').value;
+        const desc = document.getElementById('desc').value;
+        const file = document.getElementById('file').value;
+        const isUpdated = document.getElementById('isUpdated').checked;
+        const date = document.getElementById('date').value;
+
+        if (!name || !size || !file) {
+            alert("Заполните хотя бы Название, Размер и Ссылку на файл!");
+            return;
+        }
+
+        // Создаем объект
+        const newItem = {
+            type: type,
+            name: name,
+            size: size,
+            desc: desc,
+            file: file,
+            updated: isUpdated,
+            date: isUpdated ? date : null
+        };
+
+        // Превращаем в красивый JSON
+        const jsonString = JSON.stringify(newItem, null, 2);
+
+        // Выводим в текстовое поле
+        const output = document.getElementById('json-output');
+        output.value = jsonString;
+        
+        // Автоматически копируем в буфер обмена (опционально)
+        output.select();
+        document.execCommand('copy');
+        alert("JSON сгенерирован и скопирован в буфер обмена! Вставьте его в файл scripts.json.");
+    }
+    // 4. Генерация HTML для новости
+function generatePost() {
+    const title = document.getElementById('post-title').value.trim();
+    const date = document.getElementById('post-date').value.trim();
+    const content = document.getElementById('post-content').value.trim();
+
+    // Проверка на заполнение
+    if (!title || !content) {
+        alert("Заполните хотя бы Заголовок и Текст новости!");
+        return;
+    }
+
+    // Формируем HTML-код
+    const htmlCode = `
+<div class="news-post">
+    <h3>${title}</h3>
+    <span class="news-date">${date}</span>
+    <p>${content}</p>
+</div>`.trim();
+
+    // ВОТ ЭТА СТРОКА НЕ СРАБАТЫВАЛА (или выводила в неправильное поле)
+    document.getElementById('post-output').value = htmlCode;
+    
+    // Показываем уведомление
+    alert("Код новости сгенерирован! Скопируйте его из нижнего поля и вставьте в свой сайт.");
+}
+</script>
+
+</body>
+</html>

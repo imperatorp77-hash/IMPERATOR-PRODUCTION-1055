@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>Приложения</title>
+    <link rel="stylesheet" href="стили.css">
+</head>
+<body>
+
+    <!-- ВЕРХНЯЯ ПЛАШКА -->
+    <div class="text">
+        <h2>Приложения</h2>
+
+        <div class="burger-menu" id="burgerBtn">
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="сайт.html">главное</a></li>
+                <li><a href="скрипты.html">скрипты</a></li>
+                <li><a href="приложения.html">приложения</a></li>
+                <li><a href="о нас.html">о нас</a></li>
+                <li><a href="донат.html">донат</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="apps-container">
+        <!-- Карточка 1 -->
+        <div class="script-card app-card">
+            <div class="app-icon">A1</div>
+            <h3>app1.exe</h3>
+            <span class="script-size">4.2 MB</span>
+            <p>Описание приложения.</p>
+
+            <div class="card-actions">
+                <a href="files/app1.exe" download class="btn-download">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    Скачать
+                </a>
+                <button class="script-info-btn">i</button>
+                <div class="script-details">
+                    Подробная информация о app1.exe: что делает, как установить.
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="script-card app-card">
+            <div class="app-icon">A2</div>
+            <h3>app2.exe</h3>
+            <span class="script-size">12.8 MB</span>
+            <p>Описание приложения.</p>
+
+            <div class="card-actions">
+                <a href="files/app2.exe" download class="btn-download">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    Скачать
+                </a>
+                <button class="script-info-btn">i</button>
+                <div class="script-details">
+                    Подробная информация о app2.exe: что делает, как установить.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем скрипт для бургер-меню и кнопок "i" -->
+    <script src="скрипт.js"></script>
+</body>
+</html>

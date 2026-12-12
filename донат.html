@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>Донат - IMPERATOR PRODUCTION 1055</title>
+    <link rel="stylesheet" href="стили.css">
+</head>
+<body>
+
+    <!-- ВЕРХНЯЯ СИНЯЯ ПЛАШКА С МЕНЮ -->
+    <div class="text">
+        <h2>Поддержать проект</h2>
+        
+        <div class="burger-menu" id="burgerBtn">
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </div>
+        
+        <nav class="nav-menu" id="navMenu">
+            <ul> 
+                <li><a href="сайт.html">главное</a></li>
+                <li><a href="скрипты.html">скрипты</a></li>
+                <li><a href="приложения.html">приложения</a></li>
+                <li><a href="о нас.html">о нас</a></li>
+                <li><a href="донат.html">донат</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ЦЕНТРАЛЬНЫЙ БЛОК ДОНАТА -->
+    <div class="donate-wrapper">
+        <div class="donate-card">
+            
+            <!-- Корона -->
+            <div class="crown-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+                </svg>
+            </div>
+
+            <h2>Поддержите IMPERATOR PRODUCTION</h2>
+            <p>Ваша поддержка помогает развивать проект, покупать новое оборудование и делать сайт лучше.</p>
+
+            <!-- Кнопка доната -->
+            <button id="donateBtn" class="donate-button">Задонатить</button>
+
+            <!-- Скрытый блок благодарности -->
+            <div id="thankYouMsg" class="thank-you hidden">
+                <h3>Огромное спасибо! 👑</h3>
+                <p>Мы очень ценим ваше желание поддержать проект. Ваша доброта делает этот мир лучше!</p>
+                <p class="small-text">
+    <a href="https://www.donationalerts.com/r/imperatorpavel" target="_blank">Перейти на страницу доната</a>
+</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="скрипт.js"></script>
+
+</body>
+</html>

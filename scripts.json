@@ -1,0 +1,29 @@
+[
+  {
+    "type": "script",
+    "name": "script1.py",
+    "size": "15 KB",
+    "desc": "Описание первого скрипта.",
+    "file": "files/script1.py",
+    "updated": true,
+    "date": "08.12.2026"
+  },
+  {
+    "type": "script",
+    "name": "script2.py",
+    "size": "22 KB",
+    "desc": "Описание второго скрипта.",
+    "file": "files/script2.py",
+    "updated": false,
+    "date": null
+  },
+  {
+    "type": "app",
+    "name": "app1.exe",
+    "size": "4.2 MB",
+    "desc": "Описание приложения.",
+    "file": "files/app1.exe",
+    "updated": true,
+    "date": "09.12.2026"
+  }
+]

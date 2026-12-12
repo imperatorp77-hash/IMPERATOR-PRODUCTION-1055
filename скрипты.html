@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>Скрипты и Обновления</title>
+    <link rel="stylesheet" href="стили.css">
+</head>
+<body>
+
+    <!-- ВЕРХНЯЯ ПЛАШКА -->
+    <div class="text">
+        <h2>Скрипты</h2>
+
+        <!-- Бургер меню -->
+        <div class="burger-menu" id="burgerBtn">
+            <div class="update-badge show" id="updateBadge">2</div>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="сайт.html">главное</a></li>
+                <li>
+                    <a href="#" onclick="switchTab('all')">
+                        скрипты
+                        <span class="tab-badge">2</span>
+                    </a>
+                </li>
+                <li><a href="приложения.html">приложения</a></li>
+                <li><a href="о нас.html">о нас</a></li>
+                <li><a href="донат.html">донат</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ВКЛАДКИ -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('all')">Все скрипты</button>
+        
+        <button class="tab-btn" onclick="switchTab('updates')">
+            Обновления <span class="tab-badge">2</span>
+        </button>
+    </div>
+
+    <!-- ВКЛАДКА 1: ВСЕ СКРИПТЫ -->
+    <div id="tab-all" class="tab-content active">
+        <div class="scripts-container">
+            <!-- Карточка 1 -->
+            <div class="script-card">
+                <div class="script-header">
+                    <div>
+                        <h3>script1.py</h3>
+                    </div>
+                    <span class="script-size">15 KB</span>
+                </div>
+                <p>Описание скрипта.</p>
+                
+                <div class="card-actions">
+                    <a href="files/script1.py" download class="btn-download">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                        Скачать
+                    </a>
+                    <button class="script-info-btn">i</button>
+                    
+                    <!-- Описание теперь ВНУТРИ блока с кнопками -->
+                    <div class="script-details">
+                        Подробная информация о script1.py: этот скрипт делает то-то и то-то.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="script-card">
+                <div class="script-header">
+                    <div>
+                        <h3>script2.py</h3>
+                    </div>
+                    <span class="script-size">22 KB</span>
+                </div>
+                <p>Описание скрипта.</p>
+                
+                <div class="card-actions">
+                    <a href="files/script2.py" download class="btn-download">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                        Скачать
+                    </a>
+                    <button class="script-info-btn">i</button>
+                    
+                    <div class="script-details">
+                        Подробная информация о script2.py: этот скрипт делает что-то другое.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="script-card">
+                <div class="script-header">
+                    <div>
+                        <h3>script3.py</h3>
+                    </div>
+                    <span class="script-size">8 KB</span>
+                </div>
+                <p>Описание скрипта.</p>
+                
+                <div class="card-actions">
+                    <a href="files/script3.py" download class="btn-download">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                        Скачать
+                    </a>
+                    <button class="script-info-btn">i</button>
+                    
+                    <div class="script-details">
+                        Подробная информация о script3.py: этот скрипт генерирует данные.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 2: ОБНОВЛЕНИЯ -->
+    <div id="tab-updates" class="tab-content">
+        <div class="scripts-container">
+            <!-- Карточка обновления 1 -->
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title-wrap">
+                        <h3>script1.py</h3>
+                        <span class="update-tag">Обновлено</span>
+                        <span class="update-date">08.12.2026</span>
+                    </div>
+                    <span class="script-size">15 KB</span>
+                </div>
+                <p>Описание скрипта.</p>
+                
+                <div class="card-actions">
+                    <a href="files/script1.py" download class="btn-download">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                        Скачать
+                    </a>
+                    <button class="script-info-btn">i</button>
+                    
+                    <div class="script-details">
+                        Что нового: добавлена поддержка новых протоколов.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка обновления 2 -->
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title-wrap">
+                        <h3>script2.py</h3>
+                        <span class="update-tag">Обновлено</span>
+                        <span class="update-date">08.12.2026</span>
+                    </div>
+                    <span class="script-size">22 KB</span>
+                </div>
+                <p>Описание скрипта.</p>
+                
+                <div class="card-actions">
+                    <a href="files/script2.py" download class="btn-download">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                        Скачать
+                    </a>
+                    <button class="script-info-btn">i</button>
+                    
+                    <div class="script-details">
+                        Что нового: исправлены ошибки в коде.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="скрипт.js"></script>
+</body>
+</html>

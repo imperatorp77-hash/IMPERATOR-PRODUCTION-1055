@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>О нас</title>
+        <link rel="stylesheet" href="стили.css">
+        
+        <style>
+            /* Стили для центрирования всей страницы */
+            body {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                margin: 0;
+                overflow-x: hidden;
+            }
+
+            .center-content {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                position: relative; 
+            }
+
+            .text-and-links-wrapper {
+                position: relative;
+                width: 100%;
+                max-width: 800px; 
+                height: 400px; 
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .text-box {
+                margin: 0; 
+                text-align: center;
+                position: relative;
+                z-index: 10; 
+                padding: 20px 40px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Добавил тень для красоты */
+            }
+
+            /* Общий стиль для ссылок */
+           /* Общий стиль для ссылок */
+.random-link {
+    position: absolute;
+    text-decoration: none;
+    color: #4a90e2;
+    font-weight: bold;
+    font-size: 16px;
+    transition: transform 0.2s, color 0.2s, box-shadow 0.2s; /* Добавили плавность для тени */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #cce5ff;
+    
+    /* ВОТ НОВАЯ МЯГКАЯ ТЕНЬ */
+    box-shadow: 0 4px 12px rgba(100, 149, 237, 0.15); 
+    
+    z-index: 5;
+}
+
+/* Эффект при наведении (тень становится чуть выразительнее) */
+.random-link:hover {
+    transform: scale(1.05) translateY(-2px); /* Кнопка чуть приподнимается */
+    color: #0056b3;
+    background: #fff;
+    
+    /* Тень при наведении */
+    box-shadow: 0 6px 16px rgba(100, 149, 237, 0.3); 
+}
+            /* Координаты для каждой ссылки */
+            .link-telegram { top: 10%; left: 5%; }
+            .link-pinterest { top: 15%; right: 5%; }
+            .link-vk { bottom: 20%; left: 15%; }
+        </style>
+    </head>
+
+    <body>
+        <div class="text">
+            <h2>О нас</h2>
+
+            <div class="burger-menu" id="burgerBtn">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="сайт.html">главное</a></li>
+                    <li><a href="скрипты.html">скрипты</a></li>
+                    <li><a href="приложения.html">приложения</a></li>
+                    <li><a href="о нас.html">о нас</a></li>
+                    <li><a href="донат.html">донат</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="center-content">
+            <div class="text-and-links-wrapper">
+                
+                <!-- Ссылки с вашими названиями и адресами -->
+                <a href="https://t.me/PashaPask" target="_blank" class="random-link link-telegram">Лайф канал в тг</a>
+                <a href="https://pin.it/53YQh2bBj" target="_blank" class="random-link link-pinterest">Pinterest</a>
+                <a href="https://vk.ru/xaxaaxaxaxaxaxaxaxa1" target="_blank" class="random-link link-vk">ВКонтакте</a>
+
+                <!-- Сама надпись -->
+                <div class="text-box">
+                    <h2><p>о нас? О нас знает даже ананас</p></h2>
+                </div>
+
+            </div>
+        </div>
+
+        <script src="скрипт.js"></script>
+    </body>
+</html>
